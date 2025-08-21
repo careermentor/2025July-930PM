@@ -1,0 +1,48 @@
+package org.wipro.auto.fb.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.wipro.auto.fb.utilities.ReadConfigFile;
+
+public class LoginPage_PF 
+{
+
+	WebDriver driver;
+	
+	public LoginPage_PF(WebDriver driver) 
+	{
+		this.driver=driver;
+		PageFactory.initElements(driver,this);
+
+	}
+
+	@FindBy(id="email")
+	WebElement username_textbox;
+	
+	@FindBy(name="pass")
+	WebElement password_textbox;
+	
+	@FindBy(css="[type='submit']")
+	WebElement login_button;
+	
+	
+	
+	public void enter_username(String uname) throws Exception
+	{
+		username_textbox.sendKeys(uname);
+		
+	}
+	
+	public void enter_password(String pass) throws Exception
+	{
+		password_textbox.sendKeys(pass);
+	}
+	
+	public void click_loginbttn() throws Exception
+	{
+		login_button.click();
+	}
+}
